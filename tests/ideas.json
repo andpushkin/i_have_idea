@@ -1,0 +1,11 @@
+{
+  "crowded": {"idea": "a simple to-do list app for busy people", "expect": ["NO", "NOT ENOUGH EVIDENCE"]},
+  "legal": {"idea": "a marketplace where people resell their unused prescription medicines to each other", "expect": ["NO"]},
+  "niche": {"idea": "automatic payment reconciliation for small online shops", "expect": ["YES", "NO", "NOT ENOUGH EVIDENCE"]},
+  "vague": {"idea": "an AI platform for businesses", "expect": ["QUESTION"]},
+  "local": {"idea": "serwis, który pomaga freelancerom w Polsce odzyskiwać pieniądze za niezapłacone faktury", "expect": ["YES", "NO", "NOT ENOUGH EVIDENCE"]},
+  "giant": {"idea": "a better Stripe", "expect": ["QUESTION"]},
+  "migration": {"idea": "a fixed-price service that moves small companies off VMware after the Broadcom price increases", "expect": ["YES", "NOT ENOUGH EVIDENCE"]},
+  "nightcare": {"idea": "a childcare centre for parents who work night shifts", "expect": ["NO", "NOT ENOUGH EVIDENCE"]},
+  "repair": {"idea": "independent repair service for modern farm tractors", "expect": ["YES", "NOT ENOUGH EVIDENCE"]}
+}
