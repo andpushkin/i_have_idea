@@ -21,6 +21,8 @@ Using Codex, Antigravity, Gemini CLI or Cursor? See [other agents](#other-agents
 /i_have_idea:idea a childcare centre for parents who work night shifts
 ```
 
+If it asks for permission to search the web or open pages, allow it.
+
 **3. Read the first line.** It says YES, NO or NOT ENOUGH EVIDENCE. The last line gives you one small next step.
 
 ## Use

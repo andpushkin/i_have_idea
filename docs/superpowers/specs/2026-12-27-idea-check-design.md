@@ -150,3 +150,9 @@ The i-have-adhd submodule is gone. The few of its rules that fit a verdict are n
 written into the idea skill. Two reasons: Anthropic's plugin directory refuses a
 plugin that loads files from a submodule, and Claude Code could refuse to read the
 rules file without asking, so the rules didn't always apply.
+
+## Changes in 0.3.2
+
+The skills no longer pre-approve web search and page reading. Anthropic's plugin
+directory accepts that only from Verified organizations. Claude Code may now ask
+for permission instead.

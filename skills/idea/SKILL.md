@@ -2,7 +2,6 @@
 name: idea
 description: Use when someone shares a startup, product or business idea and wants to know whether it is useful, needed, viable or worth pursuing, for example "is this a good idea?", "should I build this?" or "would people pay for this?"
 argument-hint: <your business idea, or a path to a Markdown file>
-allowed-tools: WebSearch, WebFetch, Agent(web-fetch)
 ---
 
 # Idea check

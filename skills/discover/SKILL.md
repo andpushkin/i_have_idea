@@ -2,7 +2,6 @@
 name: discover
 description: Use when someone wants business ideas found for them, for example "find me startup ideas in fintech", "what should I build?", "where are the gaps in this market?" or "what do small shops struggle with?" Not for judging an idea they already have.
 argument-hint: <sector or customer> [--region=...] [--budget=low|medium|high]
-allowed-tools: WebSearch, WebFetch, Agent(web-fetch)
 ---
 
 # Discover ideas
