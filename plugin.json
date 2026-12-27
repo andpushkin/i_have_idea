@@ -1,0 +1,17 @@
+{
+  "name": "i-have-idea",
+  "version": "0.2.0",
+  "description": "Checks whether a business idea is worth pursuing, with evidence from the web",
+  "author": {
+    "name": "Andrei Pushkin"
+  },
+  "homepage": "https://github.com/andpushkin/i_have_idea",
+  "repository": "https://github.com/andpushkin/i_have_idea",
+  "license": "MIT",
+  "keywords": [
+    "startup",
+    "business-idea",
+    "validation",
+    "market-research"
+  ]
+}
