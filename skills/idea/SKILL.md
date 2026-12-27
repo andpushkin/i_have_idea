@@ -45,17 +45,21 @@ You have **six searches and three opened pages in total**. If your search tool h
 
 ## 3. Decide
 
+Judge the idea as given. If it would only work in a changed form, such as with someone else paying, judge the original and put the changed form under "Next".
+
 Go down the list and stop at the first that fits.
 
 1. **NO**: sources show at least one of these.
    - A law or cost blocks entry.
    - The need is well served: several products already solve it, their customers are mostly satisfied, and the complaints you found point to no gap.
-   - Earlier attempts failed for a reason that still holds.
+   - Similar businesses closed, shrank or lost money for a reason that still holds, such as too few customers.
 2. **YES**: all three have sources.
    - The problem is real: two independent sources show it, and neither sells a solution.
    - People pay: at least two products or services charge for solving it and have customers, shown by reviews, named clients or reported sales. Money spent on a workaround also counts.
    - There is a gap: two customers or one independent source describe the same thing that existing products lack, or a group of customers they leave out through price, size, country or features.
 3. **NOT ENOUGH EVIDENCE**: everything else. Finding nothing belongs here, never under NO.
+
+Before you write YES, look at your biggest risk. If a source shows it is one of the NO reasons above, the verdict is NO.
 
 Complaints alone show a problem, not that anyone will pay.
 
@@ -63,7 +67,7 @@ Complaints alone show a problem, not that anyone will pay.
 
 Give the verdict and a **short justification**: at most 150 words, in the language of the idea. Keep the word VERDICT and the verdict itself in English, exactly as shown; translate the rest.
 
-First read the file `i-have-adhd/skills/i-have-adhd/SKILL.md`. The path starts at this skill's own folder, the one holding this SKILL.md, so open it directly. Shape the justification by its rules, for this answer only. The verdict line takes the place of the first action, and words that show real uncertainty stay. If you can't read that file, the shape below is enough.
+First read `i-have-adhd/skills/i-have-adhd/SKILL.md` from this skill's own folder with your file-reading tool (in Claude Code: `${CLAUDE_SKILL_DIR}/i-have-adhd/skills/i-have-adhd/SKILL.md`). Shape the justification by its rules, for this answer only. The verdict line takes the place of the first action, and words that show real uncertainty stay. If you can't read that file, the shape below is enough.
 
 ```
 **VERDICT: YES | NO | NOT ENOUGH EVIDENCE** (confidence: low | medium | high)

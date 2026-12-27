@@ -106,3 +106,18 @@ The README reports the results as they came out, including failures.
 ## Left to the builder
 
 The skill's exact wording, search phrasing, file layout and choice of test ideas.
+
+## Changes in 0.2.0
+
+- **Short answer.** The answer is the verdict and a justification of at most 150
+  words, shaped by the rules of the i-have-adhd skill. The report described under
+  "Output" is now what you get by asking for "details".
+- **Markdown input.** The idea can be a path to a Markdown file. If it holds
+  several ideas, the skill asks which one.
+- **Other agents.** The skill text names no agent's tools as a requirement. The
+  i-have-adhd submodule sits inside the skill folder, because most agents install
+  only that folder. Codex's plugin route was tried and dropped: it doesn't fetch
+  submodules.
+- **Stricter NO.** Night childcare once got YES although the run had found that
+  such centres halve for lack of children. The idea is now judged as given, and a
+  YES is checked against its own biggest risk.

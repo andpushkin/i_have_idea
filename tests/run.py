@@ -17,6 +17,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -117,7 +118,9 @@ def check(events, answer, expect, private=()):
         problems.append(f"verdict {verdict}, expected {expect}")
     if verdict not in ("QUESTION", "NONE") and not links:
         problems.append("no links")
-    if unseen := links - seen_urls(events):
+    # Results may show an address with plain spaces that the answer had to encode.
+    read = "".join(json.dumps(e, ensure_ascii=False) for e in events if e.get("type") == "user")
+    if unseen := {u for u in links - seen_urls(events) if unquote(u) not in read}:
         problems.append(f"links never seen: {sorted(unseen)}")
     return verdict, searches, pages, links, problems
 
