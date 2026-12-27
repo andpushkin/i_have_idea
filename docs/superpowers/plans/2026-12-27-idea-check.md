@@ -20,4 +20,4 @@
 
 ## Task 3: publish
 - [x] `README.md` with install, use, limits and the real test results; `LICENSE` (MIT)
-- [ ] Create public `andpushkin/i_have_idea`, push, install from GitHub and run once
+- [x] Create public `andpushkin/i_have_idea`, push, install from GitHub and run once
