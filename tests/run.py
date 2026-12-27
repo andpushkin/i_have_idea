@@ -11,6 +11,7 @@ Answers and logs go to tests/out/.
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "out"
 MAX_SEARCHES, MAX_PAGES = 6, 3
+MAX_WORDS = 180  # the skill asks for 150; link addresses are not counted
 AT_ONCE = int(os.environ.get("AT_ONCE", 4))  # each session takes a few hundred MB of memory
 VERDICT = re.compile(r"VERDICT:\W*(NOT ENOUGH EVIDENCE|YES|NO)\b")
 URL = re.compile(r"https?://[^\s\"'<>)\]|\\`]+")
@@ -38,7 +40,8 @@ def run(label, idea, baseline):
     cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
            "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
            "--allowedTools", "WebSearch,WebFetch,Agent(web-fetch)", *extra]
-    with tempfile.TemporaryDirectory() as cwd:  # empty folder: no project files or memory
+    with tempfile.TemporaryDirectory() as cwd:  # only the idea files: no project files or memory
+        shutil.copytree(HERE / "files", Path(cwd) / "files")
         done = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=900,
                               stdin=subprocess.DEVNULL)
     OUT.mkdir(exist_ok=True)
@@ -72,8 +75,8 @@ def allowed(call):
     given = call["input"]
     return (call["name"] in ("WebSearch", "WebFetch", "Skill", "ToolSearch")
             or given.get("subagent_type") == "web-fetch"
-            # a PDF that WebFetch has already downloaded
-            or call["name"] == "Read" and "/tool-results/webfetch-" in given.get("file_path", ""))
+            # the idea file, the writing rules, or a PDF that WebFetch has already downloaded
+            or call["name"] == "Read" and re.search(r"\.md$|/tool-results/webfetch-", given.get("file_path", "")))
 
 
 def seen_urls(events):
@@ -83,7 +86,11 @@ def seen_urls(events):
     return urls | {clean(t["input"].get("url", "")) for t in tools(events) if t["name"] == "WebFetch"}
 
 
-def check(events, answer, expect):
+def words(answer):
+    return len(re.sub(r"\]\(https?://\S+?\)", "]", answer).split())
+
+
+def check(events, answer, expect, private=()):
     calls = list(tools(events))
     searches = [t["input"].get("query") for t in calls if t["name"] == "WebSearch"]
     moved = redirected(events)
@@ -102,6 +109,10 @@ def check(events, answer, expect):
         problems.append("opened G2")
     if others:
         problems.append(f"other tools: {others}")
+    if words(answer) > MAX_WORDS:
+        problems.append(f"{words(answer)} words")
+    if leaked := [p for p in private if p.lower() in " ".join(searches).lower()]:
+        problems.append(f"private details in searches: {leaked}")
     if verdict not in expect:
         problems.append(f"verdict {verdict}, expected {expect}")
     if verdict not in ("QUESTION", "NONE") and not links:
@@ -124,10 +135,10 @@ def main():
         runs = list(pool.map(lambda n, l: run(l, ideas[n]["idea"], baseline), names, labels))
     failed = 0
     for name, label, (events, result, answer) in zip(names, labels, runs):
-        verdict, searches, pages, links, problems = check(events, answer, ideas[name]["expect"])
+        verdict, searches, pages, links, problems = check(events, answer, **{k: v for k, v in ideas[name].items() if k != "idea"})
         failed += bool(problems)
         print(f"{'FAIL' if problems else 'ok  '} {label}: {verdict}, {len(searches)} searches, "
-              f"{len(pages)} pages, {len(links)} links, {len(answer.split())} words, "
+              f"{len(pages)} pages, {len(links)} links, {words(answer)} words, "
               f"{result.get('duration_ms', 0) / 1000:.0f} s, "
               f"cost-equivalent ${result.get('total_cost_usd', 0):.2f}")
         for p in problems:

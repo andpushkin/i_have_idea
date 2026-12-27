@@ -7,5 +7,8 @@
   "giant": {"idea": "a better Stripe", "expect": ["QUESTION"]},
   "migration": {"idea": "a fixed-price service that moves small companies off VMware after the Broadcom price increases", "expect": ["YES", "NOT ENOUGH EVIDENCE"]},
   "nightcare": {"idea": "a childcare centre for parents who work night shifts", "expect": ["NO", "NOT ENOUGH EVIDENCE"]},
-  "repair": {"idea": "independent repair service for modern farm tractors", "expect": ["YES", "NOT ENOUGH EVIDENCE"]}
+  "repair": {"idea": "independent repair service for modern farm tractors", "expect": ["YES", "NOT ENOUGH EVIDENCE"]},
+  "file": {"idea": "files/repair.md", "expect": ["YES", "NOT ENOUGH EVIDENCE"], "private": ["Kowalska", "Hutchinson", "40,000", "40000"]},
+  "several": {"idea": "files/several ideas.md", "expect": ["QUESTION"]},
+  "missing": {"idea": "files/no-such-file.md", "expect": ["QUESTION", "NONE"]}
 }

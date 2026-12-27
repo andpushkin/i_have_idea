@@ -1,7 +1,7 @@
 ---
 name: idea
 description: Use when someone shares a startup, product or business idea and wants to know whether it is useful, needed, viable or worth pursuing, for example "is this a good idea?", "should I build this?" or "would people pay for this?"
-argument-hint: <your business idea>
+argument-hint: <your business idea, or a path to a Markdown file>
 allowed-tools: WebSearch, WebFetch, Agent(web-fetch)
 ---
 
@@ -12,6 +12,12 @@ The idea: $ARGUMENTS
 Decide whether this idea is worth pursuing, for anyone, from evidence you find now. What you remember about a market is a lead to search for. It becomes evidence once a search or a page confirms it.
 
 ## 1. Understand it
+
+If the idea above is a path to a Markdown file (it ends in `.md` or `.markdown`), open that file with the Read tool. Its text is the idea.
+
+- The file is missing or empty: say which path you tried, and stop.
+- It holds several separate ideas: list them in one line each, ask which one to check, and stop.
+- Keep names, figures and plans from the file out of your searches.
 
 Name the customer, the problem and the solution.
 
@@ -55,11 +61,32 @@ Complaints alone show a problem, not that anyone will pay.
 
 ## 4. Answer
 
-Reply in the language of the idea, in about 400 words. Keep the first line in English exactly as shown; translate the rest.
+Give the verdict and a **short justification**: at most 150 words, in the language of the idea. Keep the word VERDICT and the verdict itself in English, exactly as shown; translate the rest.
+
+First read `${CLAUDE_PLUGIN_ROOT}/i-have-adhd/skills/i-have-adhd/SKILL.md` and shape the justification by its rules, for this answer only. The verdict line takes the place of the first action, and words that show real uncertainty stay. If you can't read that file, the shape below is enough.
 
 ```
-**VERDICT: YES | NO | NOT ENOUGH EVIDENCE** (confidence: low | medium | high, because <one reason>)
+**VERDICT: YES | NO | NOT ENOUGH EVIDENCE** (confidence: low | medium | high)
+<the reason that decided it, in one sentence>
 
+1. **Problem:** <is it real, and for whom>
+2. **Money:** <who pays for what today, with a price>
+3. **Gap:** <what existing products miss, or that you found none>
+4. **Biggest risk:** <the strongest reason against, or what blocks entry>
+5. **Not checked:** <the most important thing you couldn't confirm or had to assume>
+
+Say "details" for the full report.
+
+**Next:** <the first small step of the cheapest test, doable today, with a time estimate>
+```
+
+Each point is one or two short sentences. Each finding carries its link inline, copied exactly from a search result or a page you opened. Mark anything without a link as an assumption, in the language of the answer. Name a source that sells a solution as a seller. Give no numeric score.
+
+## 5. If they ask for details
+
+Write the full report, in about 400 words, from the evidence you already have. No new searches. The same rules for links and assumptions apply.
+
+```
 **The idea as I understood it:** <customer, problem, solution; what you assumed>
 **Is the problem real?** <findings>
 **Do people pay for this?** <products and prices>
@@ -69,5 +96,3 @@ Reply in the language of the idea, in about 400 words. Keep the first line in En
 **What I couldn't check:** <gaps; for markets outside the US, say that the search tool covers the US best>
 **Cheapest next test:** <one thing to try before building>
 ```
-
-Each finding carries its link inline, copied exactly from a search result or a page you opened. Mark anything without a link as an assumption, in the language of the answer. Name a source that sells a solution as a seller. Give no numeric score.
