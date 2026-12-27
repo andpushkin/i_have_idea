@@ -143,3 +143,10 @@ database, no scores.
   i-have-adhd rules, so discovery doesn't use them.
 - **From the original request, reduced:** market size and business models appear
   only under "details", and market size only with a source.
+
+## Changes in 0.3.1
+
+The i-have-adhd submodule is gone. The few of its rules that fit a verdict are now
+written into the idea skill. Two reasons: Anthropic's plugin directory refuses a
+plugin that loads files from a submodule, and Claude Code could refuse to read the
+rules file without asking, so the rules didn't always apply.

@@ -109,7 +109,7 @@ npx skills add andpushkin/i_have_idea -g --skill '*'
 Most of these agents read this folder:
 
 ```bash
-git clone --recurse-submodules https://github.com/andpushkin/i_have_idea
+git clone https://github.com/andpushkin/i_have_idea
 mkdir -p ~/.agents/skills && cp -r i_have_idea/skills/* ~/.agents/skills/
 ```
 
@@ -130,4 +130,4 @@ Outside Claude Code, the only full run so far was an idea check in OpenCode. For
 - [How it decides, test results and development](docs/how-it-works.md)
 - [MIT licence](LICENSE)
 
-The short answers follow the rules of [i-have-adhd](https://github.com/ayghri/i-have-adhd) by Ayoub G. This page does too.
+The short answers, and this page, use ideas from [i-have-adhd](https://github.com/ayghri/i-have-adhd) by Ayoub G.

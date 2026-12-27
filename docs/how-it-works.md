@@ -31,7 +31,7 @@ A lead is a starting point, not a verdict. Each answer ends with lead 1 as one s
 
 ## Test results
 
-December 2026, in Claude Code. The idea check, last changed in version 0.2.1:
+December 2026, in Claude Code. The idea check, mostly with version 0.2.1. After the writing rules changed in 0.3.1, four of these were run again (night childcare, tractor repair, Polish invoices, "An AI platform") and got the same results:
 
 | Idea | Verdict |
 |---|---|
@@ -79,10 +79,10 @@ python3 tests/run.py d-fintech  # one discovery
 
 ## Development
 
-Two other projects are included as git submodules:
+This project builds on two others:
 
-- [i-have-adhd](https://github.com/ayghri/i-have-adhd) by Ayoub G. (MIT) has the writing rules that keep the justification short. The idea check reads them every time.
-- [superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT) is the set of skills this project was built with. You only need it to work on the project.
+- [i-have-adhd](https://github.com/ayghri/i-have-adhd) by Ayoub G. (MIT) inspired the rules for short answers. The few that fit a verdict are written into `skills/idea/SKILL.md`.
+- [superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT) is the set of skills this project was built with. It is a git submodule, and you only need it to work on the project.
 
 ```bash
 git clone --recurse-submodules https://github.com/andpushkin/i_have_idea

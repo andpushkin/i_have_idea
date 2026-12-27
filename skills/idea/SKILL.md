@@ -67,7 +67,14 @@ Complaints alone show a problem, not that anyone will pay.
 
 Give the verdict and a **short justification**: at most 150 words, in the language of the idea. Keep the word VERDICT and the verdict itself in English, exactly as shown; translate the rest.
 
-First read `i-have-adhd/skills/i-have-adhd/SKILL.md` from this skill's own folder with your file-reading tool (in Claude Code: `${CLAUDE_SKILL_DIR}/i-have-adhd/skills/i-have-adhd/SKILL.md`). Shape the justification by its rules, for this answer only. The verdict line takes the place of the first action, and words that show real uncertainty stay. If you can't read that file, the shape below is enough.
+Write for a reader who may stop after the first line and act on the last one:
+
+- Start with the verdict line, with nothing before it. Stop after "Next".
+- One finding per point. Leave out side topics, even interesting ones.
+- Use exact numbers, prices and dates in place of words like "many" or "expensive".
+- State bad news plainly, with its cause. No praise, apology or figure of speech.
+- Cut hedging that adds nothing. Keep every word that shows real uncertainty.
+- "Next" is one action, not a list. It names who to contact or what to open, and takes about 15 minutes or less.
 
 ```
 **VERDICT: YES | NO | NOT ENOUGH EVIDENCE** (confidence: low | medium | high)
