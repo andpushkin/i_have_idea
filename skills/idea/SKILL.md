@@ -63,7 +63,7 @@ Complaints alone show a problem, not that anyone will pay.
 
 Give the verdict and a **short justification**: at most 150 words, in the language of the idea. Keep the word VERDICT and the verdict itself in English, exactly as shown; translate the rest.
 
-First read `i-have-adhd/skills/i-have-adhd/SKILL.md` in this skill's folder and shape the justification by its rules, for this answer only. The verdict line takes the place of the first action, and words that show real uncertainty stay. If you can't read that file, the shape below is enough.
+First read the file `i-have-adhd/skills/i-have-adhd/SKILL.md`. The path starts at this skill's own folder, the one holding this SKILL.md, so open it directly. Shape the justification by its rules, for this answer only. The verdict line takes the place of the first action, and words that show real uncertainty stay. If you can't read that file, the shape below is enough.
 
 ```
 **VERDICT: YES | NO | NOT ENOUGH EVIDENCE** (confidence: low | medium | high)
