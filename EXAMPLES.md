@@ -10,6 +10,8 @@ The facts were checked against the linked pages where those could be opened. Som
 - [4. An idea in another language](#4-an-idea-in-another-language)
 - [5. An idea that is too vague](#5-an-idea-that-is-too-vague)
 - [6. A file with several ideas](#6-a-file-with-several-ideas)
+- [7. Finding an idea, then checking it](#7-finding-an-idea-then-checking-it)
+- [8. Finding nothing](#8-finding-nothing)
 
 ## 1. A clear no, then the full report
 
@@ -197,3 +199,114 @@ The partner's name, the dealership and the budget did not appear in any search. 
 > 3. A rental service for baby car seats at airports
 >
 > Which one should I check? Reply with 1, 2 or 3.
+
+## 7. Finding an idea, then checking it
+
+**You ask**, in plain words:
+
+```
+I want to start a small business but have no idea what to build. Can you find me something small wineries struggle with? I have about 5000 dollars.
+```
+
+**You get**
+
+> I've finished searching and am writing up what held up.
+>
+> **LEADS: 1** (small wineries, mostly US, about $5,000)  
+> Tiny wineries that use Square at the till struggle to run a wine club without hours of manual work or another monthly bill.
+>
+> 1. **A pay-per-shipment wine club tool for very small wineries on Square**
+>    - **Problem:** One winery said its club run took [an entire day](https://community.squareup.com/t5/Square-for-Restaurants/I-am-thinking-about-trying-to-use-Square-to-run-a-Wine-Club/m-p/152323) (2020). In the same thread, others wanted subscriptions and member discounts.
+>    - **Money:** Club software is already sold: VineSpring lists a starter plan at [$99 per user per month](https://www.capterra.com/p/131533/VineSpring/).
+>    - **Gap:** An "extremely small" winery with two shipments a year refused to [pay $59 a month](https://community.squareup.com/t5/Square-for-Restaurants/I-am-thinking-about-trying-to-use-Square-to-run-a-Wine-Club/m-p/152323) (2020).
+>    - **First version:** A member list, a different charge per shipment, a batch run and a pickup checklist, built on Square's [saved-card payments](https://developer.squareup.com/docs/transactions-api/cookbook/charge-cards-on-file). Assumption: under $1,000 if you code it yourself; hiring a developer could use the whole budget.
+>
+> **Dropped:** Federal wine production reports. I found no clear complaints from several wineries, and the regulator offers a free ["smart" form](https://www.ttb.gov/ttb-form-512017).  
+> **Not checked:** Whether this gap is still open. The winery complaints date from 2016–2020, and sellers such as [Vincipia](https://community.squareup.com/t5/Questions-How-To/How-do-I-do-bulk-mass-charging-300-of-the-same-item-with/m-p/392716) now offer batch club processing on Square. I couldn't confirm their current prices. Ask ten small wineries before building anything.
+>
+> Say "details" for the full report.
+>
+> **Next:** check lead 1 with the idea skill: "A wine club tool for very small wineries on Square that charges per shipment instead of monthly"
+
+**You ask**
+
+```
+details
+```
+
+**You get**
+
+> **1. Pay-per-shipment wine club tool for very small wineries on Square**
+>
+> **Customers:** Wineries with small clubs and few shipments. One ran its club [through QuickBooks, separately from Square](https://community.squareup.com/t5/Square-for-Restaurants/I-am-thinking-about-trying-to-use-Square-to-run-a-Wine-Club/m-p/152323). Outside wine, a spirits company reported [6-8 hours](https://community.squareup.com/t5/Questions-How-To/How-do-I-do-bulk-mass-charging-300-of-the-same-item-with/m-p/392716) to charge its members (2022).
+>
+> **Competitors:**
+> - **VineSpring:** starter plan at [$99 per user per month](https://www.capterra.com/p/131533/VineSpring/).
+> - **theWineClubSite:** a winery reported being quoted [$59 a month](https://community.squareup.com/t5/Square-for-Restaurants/I-am-thinking-about-trying-to-use-Square-to-run-a-Wine-Club/m-p/152323) in 2020 and found it too much for two shipments a year.
+> - **Vincipia and Submatic:** both sellers [pitch Square club tools](https://community.squareup.com/t5/Questions-How-To/How-do-I-do-bulk-mass-charging-300-of-the-same-item-with/m-p/392716). I couldn't confirm their prices.
+>
+> **Building blocks:** Square's APIs can [store cards](https://developer.squareup.com/docs/cards-api) and [charge them](https://developer.squareup.com/docs/transactions-api/cookbook/charge-cards-on-file). Assumptions: failed cards, refunds and duplicate charges are the hard parts, and costs stay under $1,000 if you code it yourself. Leave delivery out at first and serve pickup clubs only.
+>
+> **Ways to charge:** Test $75 per shipment run, or $1 per member charged. Both are my guesses.
+>
+> **Market size:** I found no source.
+>
+> **Biggest risk:** Too little revenue. At $75 a run and two runs a year, 40 wineries bring in only $6,000 a year. Vincipia may also already serve them.
+>
+> **Cheapest test:** Contact 20 small wineries that use Square. Ask how long their last club run took, then offer to help with the next one for $75. Go ahead only if at least three pay.
+>
+> **Dropped**
+> - **Federal production reports:** no clear complaints from several wineries, and a free ["smart" form](https://www.ttb.gov/ttb-form-512017) exists.
+> - **Shipping compliance:** the results came almost entirely from sellers, not wineries.
+> - **Cellar software:** the complaints about [vintrace](https://www.capterra.com/p/130918/vintrace/reviews/) were scattered, and I judged a replacement too big for $5,000.
+>
+> **Couldn't check**
+> - Whether Square has since added bulk charging.
+> - Vinoshipper's club fees. A low-cost option there could close the gap.
+> - One winery software forum thread, which refused access.
+
+**You paste lead 1 into the idea check**
+
+```
+/i_have_idea:idea A wine club tool for very small wineries on Square that charges per shipment instead of monthly
+```
+
+**You get**
+
+> **VERDICT: NOT ENOUGH EVIDENCE** (confidence: medium)  
+> The pain is real, but only one winery I found objected to monthly fees, and usage-based options already exist.
+>
+> 1. **Problem:** Real for tiny wineries on Square. [One spends "an entire day" per club run; another rejected $59/month for two yearly shipments](https://community.squareup.com/t5/Square-for-Restaurants/I-am-thinking-about-trying-to-use-Square-to-run-a-Wine-Club/m-p/152323) (both 2020).
+> 2. **Money:** Commerce7 (seller) has a [$59/month Lite plan](https://commerce7.com/blog/commerce7-launches-59month-lite-plan).
+> 3. **Gap:** Unproven. Vinoshipper (seller) charges [1.85% + $0.75 per shipped item, no monthly fee](https://www.vinoshipper.com/pricing). Vincipia, which [works with Square](https://squareup.com/help/us/en/article/7529), reportedly takes [up to 2% per transaction](https://fitsmallbusiness.com/best-winery-pos-systems/).
+> 4. **Biggest risk:** Little revenue per customer in a shrinking market: [US wineries fell 3% in 2025](https://www.vinetur.com/en/amp/2026031197407/us-winery-count-drops-by-3-in-2025-as-closures-hit-nearly-every-state.html).
+> 5. **Not checked:** Whether Vincipia also charges monthly, and how many tiny wineries use Square.
+>
+> Say "details" for the full report.
+>
+> **Next:** Message five tiny wineries on Square, asking what their last club run cost in hours and fees (about 30 minutes).
+
+The check found what discovery had missed: a rival with no monthly fee. That is why a lead is only a lead.
+
+## 8. Finding nothing
+
+**You ask**
+
+```
+/i_have_idea:discover lighthouse keepers in Austria, low budget
+```
+
+**You get**
+
+> **LEADS: 0** (lighthouse keepers, Austria, low budget)  
+> I found no complaints from Austrian lighthouse keepers, and there are hardly any lighthouses to keep: [Wikipedia lists three](https://en.wikipedia.org/wiki/List_of_lighthouses_in_Austria), two in Bregenz and one in Podersdorf.
+>
+> **Dropped:** Berth waiting-list software for Austrian lake harbours, the closest neighbouring market.
+> - **Problem:** Bregenz charges applicants €30 a year, citing admin work, but the local sailing club's president [says he can't judge whether there is that much](https://www.boote-magazin.de/en/travel-and-charter/marina/new-fees-on-lake-constance-bregenz-charges-for-the-waiting-list-of-berths/). Hard [manages 1,400 berths and also keeps a waiting list](https://www.vienna.at/das-geriss-um-bootsliegeplaetze-am-see/6691111), but the results showed it complaining of too few berths, not of admin.
+> - **Gap:** I found none. Berth software already exists, such as [Pier Standard, listed at €49 a month](https://omr.com/de/reviews/product/pier-standard/alternatives).
+>
+> **Not checked:** Whether anyone still works as a keeper. The Podersdorf tower's [listed operator is a leisure park](https://wikiwand.com/de/Leuchtturm_Podersdorf), and its history PDF was unreadable. I also found no harbour masters' reviews of the cheaper berth tools. I stopped after seven of ten searches, because no problem was strong enough to justify the rest.
+>
+> Say "details" for the full report.
+>
+> **Next:** try a narrower search with real customers behind it: "/i_have_idea:discover municipal harbour offices and sailing clubs on Austrian lakes, low budget". Before that, call the harbour offices in Bregenz and Hard and ask what takes up most of their time.

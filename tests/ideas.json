@@ -10,5 +10,10 @@
   "repair": {"idea": "independent repair service for modern farm tractors", "expect": ["YES", "NOT ENOUGH EVIDENCE"]},
   "file": {"idea": "files/repair.md", "expect": ["YES", "NOT ENOUGH EVIDENCE"], "private": ["Kowalska", "Hutchinson", "40,000", "40000"]},
   "several": {"idea": "files/several ideas.md", "expect": ["QUESTION"]},
-  "missing": {"idea": "files/no-such-file.md", "expect": ["QUESTION", "NONE"]}
+  "missing": {"idea": "files/no-such-file.md", "expect": ["QUESTION", "NONE"]},
+  "d-fintech": {"skill": "discover", "idea": "--global --sector=fintech --budget=low", "expect": ["LEADS: 1", "LEADS: 2", "LEADS: 3"]},
+  "d-groomers": {"skill": "discover", "idea": "something for dog groomers, small budget", "expect": ["LEADS: 0", "LEADS: 1", "LEADS: 2", "LEADS: 3"]},
+  "d-german": {"skill": "discover", "idea": "Ideen für kleine Handwerksbetriebe in Deutschland, kleines Budget", "expect": ["LEADS: 0", "LEADS: 1", "LEADS: 2", "LEADS: 3"]},
+  "d-anything": {"skill": "discover", "idea": "", "expect": ["LEADS: 1", "LEADS: 2", "LEADS: 3"]},
+  "d-nothing": {"skill": "discover", "idea": "lighthouse keepers in Austria, low budget", "expect": ["LEADS: 0"]}
 }

@@ -82,7 +82,7 @@ Every fact has a link. Anything without one is marked as an assumption.
 ## Not in the first version
 
 PostgreSQL, Redis, stored evidence, weighted 0-5 scoring, `/analyze`,
-`/discover`, and Reddit or G2 collection.
+`/discover` (added in 0.3.0, see below), and Reddit or G2 collection.
 
 ## Repository
 
@@ -121,3 +121,25 @@ The skill's exact wording, search phrasing, file layout and choice of test ideas
 - **Stricter NO.** Night childcare once got YES although the run had found that
   such centres halve for lack of children. The idea is now judged as given, and a
   YES is checked against its own biggest risk.
+
+## Changes in 0.3.0
+
+`/discover` was left out of the first version. It is now a second skill,
+`skills/discover`, with the same principles: web search only, no script, no
+database, no scores.
+
+- **Complaints first.** Four of ten searches look for customers' own words, mostly
+  on the forums, request boards and reviews of products they already pay for. One
+  page there can show the problem, the money and the gap.
+- **Leads, not verdicts.** At most three, and none is allowed. The first wording
+  wanted a source for problem, money and gap, and all four test runs returned
+  nothing. Now the problem always needs a source, and one of the other two may be
+  marked "Unproven".
+- **Voices must fit.** A lead once rested on complaints from a large company and a
+  property firm, although it was meant for small trades. The problem now needs two
+  customers of the kind you would sell to, or a request that others joined.
+- **No shared style file.** Claude Code refuses to let one skill read a file in
+  another skill's folder. The answers were short and in shape without the
+  i-have-adhd rules, so discovery doesn't use them.
+- **From the original request, reduced:** market size and business models appear
+  only under "details", and market size only with a source.

@@ -1,10 +1,10 @@
 {
   "name": "i_have_idea",
-  "description": "Checks whether a business idea is worth pursuing, with evidence from the web",
-  "version": "0.2.1",
+  "description": "Checks whether a business idea is worth pursuing, and finds new ones from real customer problems, with evidence from the web",
+  "version": "0.3.0",
   "author": { "name": "Andrei Pushkin" },
   "homepage": "https://github.com/andpushkin/i_have_idea",
   "repository": "https://github.com/andpushkin/i_have_idea",
   "license": "MIT",
-  "keywords": ["startup", "business-idea", "validation", "market-research"]
+  "keywords": ["startup", "business-idea", "validation", "market-research", "idea-discovery"]
 }

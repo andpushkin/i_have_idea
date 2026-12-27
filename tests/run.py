@@ -22,10 +22,13 @@ from urllib.parse import unquote
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "out"
-MAX_SEARCHES, MAX_PAGES = 6, 3
-MAX_WORDS = 180  # the skill asks for 150; link addresses are not counted
+# Words are a little above what the skills ask for (150 and 280). Link addresses are not counted.
+LIMITS = {
+    "idea": {"searches": 6, "pages": 3, "words": 180},
+    "discover": {"searches": 10, "pages": 4, "words": 330},
+}
 AT_ONCE = int(os.environ.get("AT_ONCE", 4))  # each session takes a few hundred MB of memory
-VERDICT = re.compile(r"VERDICT:\W*(NOT ENOUGH EVIDENCE|YES|NO)\b")
+VERDICT = re.compile(r"VERDICT:\W*(NOT ENOUGH EVIDENCE|YES|NO)\b|(LEADS: *[0-3])\b")
 URL = re.compile(r"https?://[^\s\"'<>)\]|\\`]+")
 
 
@@ -33,11 +36,12 @@ def clean(url):
     return url.rstrip(".,;:*_").rstrip("/")
 
 
-def run(label, idea, baseline):
+def run(label, skill, idea, baseline):
     if baseline:
-        prompt, extra = f"Is this business idea worth pursuing? {idea}", []
+        ask = {"idea": "Is this business idea worth pursuing?", "discover": "Find promising business opportunities."}
+        prompt, extra = f"{ask[skill]} {idea}", []
     else:
-        prompt, extra = f"/i_have_idea:idea {idea}", ["--plugin-dir", str(ROOT)]
+        prompt, extra = f"/i_have_idea:{skill} {idea}", ["--plugin-dir", str(ROOT)]
     cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
            "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
            "--allowedTools", "WebSearch,WebFetch,Agent(web-fetch)", *extra]
@@ -91,7 +95,8 @@ def words(answer):
     return len(re.sub(r"\]\(https?://\S+?\)", "]", answer).split())
 
 
-def check(events, answer, expect, private=()):
+def check(events, answer, expect, skill="idea", private=()):
+    limits = LIMITS[skill]
     calls = list(tools(events))
     searches = [t["input"].get("query") for t in calls if t["name"] == "WebSearch"]
     moved = redirected(events)
@@ -99,18 +104,18 @@ def check(events, answer, expect, private=()):
     pages = {t["input"].get("url", "") for t in calls if t["name"] == "WebFetch" and t["id"] not in moved}
     others = sorted({t["name"] for t in calls if not allowed(t)})
     found = VERDICT.search(answer)
-    verdict = found.group(1) if found else ("QUESTION" if "?" in answer and not searches else "NONE")
+    verdict = (found.group(1) or found.group(2)) if found else ("QUESTION" if "?" in answer and not searches else "NONE")
     links = {clean(u) for u in URL.findall(answer)}
     problems = []
-    if len(searches) > MAX_SEARCHES:
+    if len(searches) > limits["searches"]:
         problems.append(f"{len(searches)} searches")
-    if len(pages) > MAX_PAGES:
+    if len(pages) > limits["pages"]:
         problems.append(f"{len(pages)} pages opened")
     if any(re.search(r"//([\w-]+\.)*g2\.com", p) for p in pages):
         problems.append("opened G2")
     if others:
         problems.append(f"other tools: {others}")
-    if words(answer) > MAX_WORDS:
+    if words(answer) > limits["words"]:
         problems.append(f"{words(answer)} words")
     if leaked := [p for p in private if p.lower() in " ".join(searches).lower()]:
         problems.append(f"private details in searches: {leaked}")
@@ -120,6 +125,8 @@ def check(events, answer, expect, private=()):
         problems.append("no links")
     # Results may show an address with plain spaces that the answer had to encode.
     read = "".join(json.dumps(e, ensure_ascii=False) for e in events if e.get("type") == "user")
+    if skill == "discover" and verdict[-1:].isdigit() and len(links) < 2 * int(verdict[-1]):
+        problems.append(f"{len(links)} links for {verdict}")
     if unseen := {u for u in links - seen_urls(events) if unquote(u) not in read}:
         problems.append(f"links never seen: {sorted(unseen)}")
     return verdict, searches, pages, links, problems
@@ -135,7 +142,7 @@ def main():
         again = names[:i].count(name) + 1
         labels.append(name + ("-baseline" if baseline else "") + (f"-{again}" if again > 1 else ""))
     with ThreadPoolExecutor(AT_ONCE) as pool:
-        runs = list(pool.map(lambda n, l: run(l, ideas[n]["idea"], baseline), names, labels))
+        runs = list(pool.map(lambda n, l: run(l, ideas[n].get("skill", "idea"), ideas[n]["idea"], baseline), names, labels))
     failed = 0
     for name, label, (events, result, answer) in zip(names, labels, runs):
         verdict, searches, pages, links, problems = check(events, answer, **{k: v for k, v in ideas[name].items() if k != "idea"})
