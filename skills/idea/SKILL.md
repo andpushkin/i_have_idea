@@ -84,7 +84,7 @@ Say "details" for the full report.
 **Next:** <the first small step of the cheapest test, doable today, with a time estimate>
 ```
 
-Each point is one or two short sentences. Each finding carries its link inline, copied exactly from a search result or a page you opened. Mark anything without a link as an assumption, in the language of the answer. Name a source that sells a solution as a seller. Give no numeric score.
+Each point is one or two short sentences. Each finding carries its link inline, copied exactly from a search result or a page you opened. The link goes to the page that says it. If the results give a fact without showing which page it came from, leave the fact out or write that the page is unknown. Mark anything without a link as an assumption, in the language of the answer. Name a source that sells a solution as a seller. Give no numeric score.
 
 ## 5. If they ask for details
 
