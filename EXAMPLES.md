@@ -1,6 +1,6 @@
 # Examples: what you ask and what you get
 
-Real answers from December 2026, unedited. The commands are for Claude Code; in other agents, see [how to ask](README.md#use).
+Real answers from December 2026, unedited. The commands are for Claude Code; in other agents, see [how to ask](README.md#other-agents).
 
 The facts were checked against the linked pages where those could be opened. Some sites block automated checks, and prices and facts may have changed since.
 
