@@ -83,6 +83,18 @@ python3 tests/run.py            # every idea
 python3 tests/run.py repair     # one idea
 ```
 
+## Development
+
+[superpowers](https://github.com/obra/superpowers), the set of skills this project was built with, is included as a git submodule. You only need it to work on this project, not to use the skill.
+
+```bash
+git clone --recurse-submodules https://github.com/andpushkin/i_have_idea
+cd i_have_idea
+claude --plugin-dir superpowers --plugin-dir .
+```
+
+In a clone made without `--recurse-submodules`, run `git submodule update --init` first.
+
 ## Licence
 
 [MIT](LICENSE)
